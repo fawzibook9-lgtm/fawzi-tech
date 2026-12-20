@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fawzi Tech</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+      color: #222;
+      transition: background 0.3s, color 0.3s;
+    }
+    header {
+      background: #0f172a;
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header h1 { margin: 0; font-size: 24px; }
+    nav a {
+      display: inline-block;
+      color: #93c5fd;
+      text-decoration: none;
+      margin-inline-start: 16px;
+      transition: color 0.2s, transform 0.15s;
+    }
+    nav a:hover { color: white; }
+    nav a:active { transform: scale(0.9); }
+    nav a.active { color: white; border-bottom: 2px solid #2563eb; padding-bottom: 4px; }
+    section { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+    #home { text-align: center; padding: 80px 24px; }
+    #home h2 { font-size: 32px; margin-bottom: 8px; }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+      background: #2563eb;
+      color: white;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4); }
+    .btn:active { transform: scale(0.95); }
+
+    .cards { display: flex; gap: 16px; flex-wrap: wrap; }
+    .card {
+      flex: 1 1 220px;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.6s, background 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card:active { transform: scale(0.97); }
+
+    form { display: flex; flex-direction: column; gap: 12px; }
+    input, textarea {
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: background 0.3s, color 0.3s;
+    }
+    #message-result { color: #16a34a; font-weight: bold; }
+    footer { background: #0f172a; color: white; text-align: center; padding: 16px; }
+
+    .tool-btn {
+      position: fixed; bottom: 20px; width: 48px; height: 48px;
+      border-radius: 50%; border: none; background: #2563eb; color: white;
+      font-size: 22px; cursor: pointer; z-index: 50;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .tool-btn:active { transform: scale(0.88); }
+    #theme-btn { left: 20px; }
+    #top-btn { right: 20px; display: none; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    #modal {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6);
+      display: none; align-items: center; justify-content: center;
+      z-index: 100; padding: 20px;
+    }
+    #modal.open { display: flex; }
+    #modal-box { background: white; color: #222; padding: 28px; border-radius: 16px; max-width: 420px; width: 100%; }
+
+    .ripple {
+      position: absolute; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: scale(0); animation: ripple 0.6s linear; pointer-events: none;
+    }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+    .pulse { animation: pulse 1s ease 2; }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+      50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.35); }
+    }
+
+    body.dark { background: #0b1120; color: #e2e8f0; }
+    body.dark .card { background: #1e293b; box-shadow: none; }
+    body.dark input, body.dark textarea { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+    body.dark #modal-box { background: #1e293b; color: #e2e8f0; }
+
+    .btn, nav a, .card, .tool-btn { -webkit-tap-highlight-color: transparent; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Fawzi Tech</h1>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#services">الخدمات</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h2>حلول تقنية لمشروعك</h2>
+      <p>نبني مواقع وتطبيقات بسيطة وسريعة.</p>
+      <a href="#contact" class="btn">ابدأ الآن</a>
+    </section>
+
+    <section id="services">
+      <h2>خدماتنا</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>تصميم المواقع</h3>
+          <p>مواقع حديثة تعمل على كل الأجهزة.</p>
+        </div>
+        <div class="card">
+          <h3>تطبيقات الويب</h3>
+          <p>أدوات وتطبيقات تخدم مشروعك.</p>
+        </div>
+        <div class="card">
+          <h3>الدعم التقني</h3>
+          <p>صيانة ومتابعة مستمرة.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>تواصل معنا</h2>
+      <form id="contact-form">
+        <input type="text" id="name" placeholder="اسمك" required>
+        <input type="email" id="email" placeholder="بريدك الإلكتروني" required>
+        <textarea id="message" rows="4" placeholder="رسالتك" required></textarea>
+        <button type="submit" class="btn">إرسال</button>
+        <p id="message-result"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Fawzi Tech</p>
+  </footer>
+
+  <script>
+    (function () {
+      // ===== غيّر رقمك هنا (بدون + وبدون أصفار) =====
+      const MY_NUMBER = "218913042461";
+      // ==============================================
+
+      // نموذج التواصل عبر واتساب
+      const form = document.getElementById("contact-form");
+      const result = document.getElementById("message-result");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+
+        const text =
+          "رسالة جديدة من موقع Fawzi Tech\n" +
+          "الاسم: " + name + "\n" +
+          "البريد: " + email + "\n" +
+          "الرسالة: " + message;
+
+        const url = "https://wa.me/" + MY_NUMBER + "?text=" + encodeURIComponent(text);
+        result.textContent = "شكراً يا " + name + "، جاري فتح واتساب لإرسال رسالتك...";
+        window.open(url, "_blank");
+        form.reset();
+      });
+
+      // الوضع الليلي
+      const themeBtn = document.createElement("button");
+      themeBtn.id = "theme-btn";
+      themeBtn.className = "tool-btn";
+      themeBtn.textContent = "🌙";
+      document.body.appendChild(themeBtn);
+
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.body.classList.add("dark");
+          themeBtn.textContent = "☀️";
+        }
+      } catch (e) {}
+
+      themeBtn.addEventListener("click", function () {
+        const isDark = document.body.classList.toggle("dark");
+        themeBtn.textContent = isDark ? "☀️" : "🌙";
+        try { localStorage.setItem("theme", isDark ? "dark" : "light"); } catch (e) {}
+      });
+
+      // زر الرجوع للأعلى
+      const topBtn = document.createElement("button");
+      topBtn.id = "top-btn";
+      topBtn.className = "tool-btn";
+      topBtn.textContent = "↑";
+      document.body.appendChild(topBtn);
+      topBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // الرابط النشط + إظهار زر الأعلى
+      const sections = document.querySelectorAll("main section");
+      const links = document.querySelectorAll("nav a");
+      window.addEventListener("scroll", function () {
+        topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+        let current = "";
+        sections.forEach(function (sec) {
+          if (window.scrollY >= sec.offsetTop - 150) current = sec.id;
+        });
+        links.forEach(function (link) {
+          link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+        });
+      });
+
+      // ظهور العناصر عند النزول
+      const revealItems = document.querySelectorAll(".card, section h2");
+      revealItems.forEach(function (el) { el.classList.add("reveal"); });
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealItems.forEach(function (el) { observer.observe(el); });
+
+      // نافذة تفاصيل الخدمة
+      const details = {
+        "تصميم المواقع": "نصمم مواقع سريعة وجميلة تناسب الجوال والكمبيوتر، من الفكرة حتى الإطلاق.",
+        "تطبيقات الويب": "نبني تطبيقات ويب مخصصة لمشروعك: لوحات تحكم، حجوزات، متاجر وغيرها.",
+        "الدعم التقني": "نتابع موقعك ونصلح الأعطال ونضيف التحديثات بشكل مستمر."
+      };
+      const modal = document.createElement("div");
+      modal.id = "modal";
+      modal.innerHTML =
+        '<div id="modal-box"><h3 id="modal-title"></h3><p id="modal-text"></p>' +
+        '<button class="btn" id="modal-close">إغلاق</button></div>';
+      document.body.appendChild(modal);
+
+      document.querySelectorAll(".card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          const title = card.querySelector("h3").textContent;
+          document.getElementById("modal-title").textContent = title;
+          document.getElementById("modal-text").textContent = details[title] || "";
+          modal.classList.add("open");
+        });
+      });
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal || e.target.id === "modal-close") {
+          modal.classList.remove("open");
+        }
+      });
+
+      // موجة ضوئية عند لمس الأزرار
+      document.querySelectorAll(".btn").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          const rect = btn.getBoundingClientRect();
+          const size = Math.max(rect.width, rect.height);
+          const wave = document.createElement("span");
+          wave.className = "ripple";
+          wave.style.width = wave.style.height = size + "px";
+          wave.style.left = (e.clientX - rect.left - size / 2) + "px";
+          wave.style.top = (e.clientY - rect.top - size / 2) + "px";
+          btn.appendChild(wave);
+          setTimeout(function () { wave.remove(); }, 600);
+        });
+      });
+
+      // زر "ابدأ الآن"
+      const startBtn = document.querySelector("#home .btn");
+      startBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+        setTimeout(function () {
+          const nameInput = document.getElementById("name");
+          nameInput.focus({ preventScroll: true });
+          nameInput.classList.add("pulse");
+          setTimeout(function () { nameInput.classList.remove("pulse"); }, 2000);
+        }, 600);
+      });
+    })();
+  </script>
+
+</body>
+</html>
